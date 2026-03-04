@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QGIS Expression Mastery Quiz</title>
+    <meta name="description" content="Master QGIS expressions with this premium interactive quiz application.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main id="app-container">
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen">
+            <div class="hero">
+                <div class="badge">Professional Training</div>
+                <h1>QGIS Expression <span class="highlight">Mastery</span></h1>
+                <p>공간 데이터 분석의 핵심, QGIS 표현식 가이드를 기반으로 한 실무 퀴즈 챌린지입니다.</p>
+            </div>
+
+            <div id="chapter-grid" class="chapter-grid">
+                <!-- Chapters will be dynamically injected here -->
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen hidden">
+            <nav class="top-nav">
+                <button id="btn-home" class="nav-btn" title="홈으로">
+                    <i data-lucide="home"></i>
+                </button>
+                <div class="progress-wrapper">
+                    <div class="progress-stats">
+                        <span id="quiz-title-display">Chapter Title</span>
+                        <span id="question-tracker">1 / 10</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="score-pill">
+                    <i data-lucide="award"></i>
+                    <span id="current-score">0</span>
+                </div>
+            </nav>
+
+            <div class="quiz-content">
+                <div class="question-card glass">
+                    <h2 id="question-text">질문이 로딩 중입니다...</h2>
+                </div>
+
+                <div id="options-grid" class="options-grid">
+                    <!-- Options injected here -->
+                </div>
+
+                <div id="feedback-panel" class="feedback-panel hidden">
+                    <div class="feedback-content">
+                        <div class="feedback-header">
+                            <div id="feedback-icon-box" class="icon-box">
+                                <i id="feedback-icon" data-lucide="check-circle"></i>
+                            </div>
+                            <h3 id="feedback-status">정답입니다!</h3>
+                        </div>
+                        <p id="explanation-text"></p>
+                        <button id="btn-next" class="btn-primary">
+                            <span>다음 단계로</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="quiz-footer">
+                <button id="btn-hint" class="btn-secondary">
+                    <i data-lucide="lightbulb"></i>
+                    <span>힌트 보기</span>
+                </button>
+            </footer>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen hidden">
+            <div class="result-card glass">
+                <div class="confetti-placeholder"></div>
+                <div class="result-icon">
+                    <i data-lucide="trophy" size="48"></i>
+                </div>
+                <h2>챌린지 완료!</h2>
+                <div class="final-score-box">
+                    <div class="label">최종 점수</div>
+                    <div class="score-val"><span id="final-score">0</span><small>/ <span
+                                id="max-score">10</span></small></div>
+                </div>
+                <p id="result-message">훌륭한 실력입니다! QGIS 전문가로 한 걸음 더 나아갔습니다.</p>
+                <div class="result-actions">
+                    <button id="btn-restart" class="btn-primary">다시 도전하기</button>
+                    <button id="btn-list" class="btn-secondary">다른 챕터 선택</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="quizData.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
